@@ -1,0 +1,57 @@
+{
+  "training": {
+    "model_trained": true,
+    "accuracy": 0.792,
+    "features": [
+      "CGPA",
+      "Internships",
+      "Projects",
+      "Workshops/Certifications",
+      "AptitudeTestScore",
+      "SoftSkillsRating",
+      "ExtracurricularActivities",
+      "PlacementTraining",
+      "SSC_Marks",
+      "HSC_Marks"
+    ],
+    "classes": [
+      "NotPlaced",
+      "Placed"
+    ]
+  },
+  "statistics": {
+    "total_students": 10000,
+    "placed": 4197,
+    "not_placed": 5803,
+    "placement_rate": 41.97,
+    "avg_cgpa_placed": 8.02,
+    "avg_cgpa_not_placed": 7.47
+  },
+  "feature_importance": {
+    "feature_importance": {
+      "HSC_Marks": 0.23020650497692302,
+      "AptitudeTestScore": 0.19583438855056087,
+      "ExtracurricularActivities": 0.1103028380454468,
+      "SSC_Marks": 0.09940090928804969,
+      "Projects": 0.09580995652889991,
+      "CGPA": 0.09010883092566935,
+      "SoftSkillsRating": 0.07060313455229356,
+      "Workshops/Certifications": 0.058769055046825065,
+      "PlacementTraining": 0.029478489064422516,
+      "Internships": 0.019485893020909188
+    },
+    "all_features": {
+      "HSC_Marks": 0.23020650497692302,
+      "AptitudeTestScore": 0.19583438855056087,
+      "ExtracurricularActivities": 0.1103028380454468,
+      "SSC_Marks": 0.09940090928804969,
+      "Projects": 0.09580995652889991,
+      "CGPA": 0.09010883092566935,
+      "SoftSkillsRating": 0.07060313455229356,
+      "Workshops/Certifications": 0.058769055046825065,
+      "PlacementTraining": 0.029478489064422516,
+      "Internships": 0.019485893020909188
+    }
+  },
+  "timestamp": "2026-05-29T11:54:37.201213"
+}

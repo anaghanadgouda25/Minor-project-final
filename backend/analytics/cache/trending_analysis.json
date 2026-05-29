@@ -1,0 +1,125 @@
+{
+  "skill_demand": {
+    "top_demanded_skills": {
+      "AI/ML": 3417,
+      "Data Science": 1803,
+      "JavaScript": 1399,
+      "Cloud": 638,
+      "REST": 308,
+      "Python": 221,
+      "Java": 195,
+      "SQL": 149,
+      "Next.js": 38,
+      "Node.js": 17,
+      "DevOps": 12,
+      "React": 8,
+      "Docker": 8,
+      "MongoDB": 8,
+      "Kubernetes": 4
+    },
+    "timestamp": "2026-05-29T09:22:14.373129"
+  },
+  "category_trends": {
+    "category_distribution": {
+      "AI/ML/Data": 7566,
+      "Software": 5125,
+      "Hardware": 2689,
+      "Product": 1264,
+      "Quant": 335,
+      "Software Engineering": 335,
+      "Data Science, AI & Machine Learning": 223,
+      "Other": 79,
+      "Hardware Engineering": 31,
+      "Quantitative Finance": 14
+    },
+    "trending_category": "AI/ML/Data",
+    "total_postings": 17667,
+    "timestamp": "2026-05-29T09:22:14.628064"
+  },
+  "internship_analysis": {
+    "top_skills": {
+      "AI/ML": 2736,
+      "Data Science": 1620,
+      "JavaScript": 484,
+      "Cloud": 112,
+      "REST": 59,
+      "Python": 37,
+      "Java": 30,
+      "Next.js": 29,
+      "SQL": 10,
+      "React": 6,
+      "DevOps": 6,
+      "Docker": 4,
+      "Node.js": 2
+    },
+    "top_categories": {
+      "AI/ML/Data": 7566,
+      "Software": 5125,
+      "Hardware": 2689,
+      "Product": 1264,
+      "Quant": 335,
+      "Software Engineering": 335,
+      "Data Science, AI & Machine Learning": 223,
+      "Other": 79,
+      "Hardware Engineering": 31,
+      "Quantitative Finance": 14
+    },
+    "top_locations": {
+      "NYC": 1014,
+      "Toronto, ON, Canada": 786,
+      "San Jose, CA": 744,
+      "Remote in USA": 667,
+      "SF": 578,
+      "London, UK": 497,
+      "Austin, TX": 413,
+      "Boston, MA": 397,
+      "Chicago, IL": 380,
+      "Santa Clara, CA": 330
+    },
+    "total_internships": 17667
+  },
+  "job_analysis": {
+    "top_skills": {
+      "JavaScript": 915,
+      "AI/ML": 681,
+      "Cloud": 526,
+      "REST": 249,
+      "Python": 184,
+      "Data Science": 183,
+      "Java": 165,
+      "SQL": 139,
+      "Node.js": 15,
+      "Next.js": 9,
+      "MongoDB": 8,
+      "DevOps": 6,
+      "Kubernetes": 4,
+      "Docker": 4,
+      "React": 2
+    },
+    "top_categories": {
+      "Sales & Account Management": 168,
+      "Marketing & Communications": 165,
+      "Finance": 115,
+      "Technical Solutions": 101,
+      "Business Strategy": 98,
+      "People Operations": 86,
+      "User Experience & Design": 84,
+      "Program Management": 74,
+      "Partnerships": 60,
+      "Product & Customer Support": 50
+    },
+    "top_locations": {
+      "Mountain View, CA, United States": 190,
+      "Sunnyvale, CA, United States": 155,
+      "Dublin, Ireland": 87,
+      "New York, NY, United States": 70,
+      "London, United Kingdom": 62,
+      "San Francisco, CA, United States": 49,
+      "Singapore": 41,
+      "Sydney, Australia": 31,
+      "Tokyo, Japan": 31,
+      "San Bruno, CA, United States": 28
+    },
+    "total_jobs": 1250
+  }
+}
