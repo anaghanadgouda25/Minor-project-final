@@ -27,7 +27,7 @@ class PlacementPredictor:
             df = pd.read_csv(f'{self.datasets_path}/placementdata.csv')
 
             # Prepare data
-            X = df.drop(['PlacementStatus', 'StudentID'], axis=1)
+            X = df.drop(['PlacementStatus', 'StudentID'], axis=1)c
             y = df['PlacementStatus']
             
            

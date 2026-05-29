@@ -138,7 +138,7 @@ export default function AdminDashboard() {
                     <div className="bg-white/40 dark:bg-slate-900/40 backdrop-blur-3xl p-10 rounded-[48px] border border-white/20 dark:border-slate-800/30 shadow-2xl">
                         <h3 className="text-xl font-black mb-8 tracking-tight text-slate-900 dark:text-white uppercase">Departmental Distribution</h3>
                         <div className="h-[300px]">
-                            <ResponsiveContainer width="100%" height="100%">
+                            
                                 <BarChart data={stats.papersPerDept || []}>
                                     <CartesianGrid strokeDasharray="3 3" vertical={false} strokeOpacity={0.1} />
                                     <XAxis dataKey="name" axisLine={false} tickLine={false} tick={{ fontSize: 10, fontWeight: 900 }} />
@@ -146,7 +146,7 @@ export default function AdminDashboard() {
                                     <Tooltip contentStyle={{ borderRadius: '20px', border: 'none', boxShadow: '0 20px 50px rgba(0,0,0,0.1)' }} />
                                     <Bar dataKey="count" fill="#3B82F6" radius={[10, 10, 0, 0]} />
                                 </BarChart>
-                            </ResponsiveContainer>
+                            
                         </div>
                     </div>
 

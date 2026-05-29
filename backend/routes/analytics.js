@@ -10,6 +10,9 @@ const path = require('path');
 const fs = require('fs');
 const os = require('os');
 
+// Import MongoDB models
+const Paper = require('../models/Paper');
+
 // Path to Python scripts
 const pythonScriptsDir = path.join(__dirname, '../analytics/python_scripts');
 const cacheDir = path.join(__dirname, '../analytics/cache');
@@ -120,6 +123,258 @@ function saveTocache(cacheName, data) {
     return false;
   }
 }
+
+/**
+ * Domain keywords for research categorization
+ */
+const DOMAIN_KEYWORDS = {
+  'AI/ML': ['machine learning', 'deep learning', 'artificial intelligence', 'neural network', 'llm', 'generative ai', 'nlp', 'computer vision', 'transformer', 'lstm'],
+  'Data Science': ['data science', 'analytics', 'data mining', 'prediction', 'statistical', 'big data', 'data analysis', 'modeling'],
+  'Cloud Computing': ['cloud', 'aws', 'azure', 'gcp', 'distributed systems', 'microservices', 'kubernetes', 'containerization'],
+  'Cybersecurity': ['cybersecurity', 'security', 'encryption', 'authentication', 'penetration', 'vulnerability', 'intrusion', 'cryptography'],
+  'Blockchain': ['blockchain', 'smart contract', 'web3', 'cryptocurrency', 'consensus', 'decentralized', 'ethereum'],
+  'IoT': ['internet of things', 'iot', 'sensors', 'iot devices', 'embedded', 'smart devices', 'edge computing']
+};
+
+/**
+ * Extract domains from text by keyword matching
+ */
+function extractDomainsFromText(text) {
+  if (!text) return [];
+  
+  const lowerText = text.toLowerCase();
+  const foundDomains = new Set();
+  
+  Object.entries(DOMAIN_KEYWORDS).forEach(([domain, keywords]) => {
+    keywords.forEach(keyword => {
+      if (lowerText.includes(keyword)) {
+        foundDomains.add(domain);
+      }
+    });
+  });
+  
+  return Array.from(foundDomains);
+}
+
+/**
+ * Analyze paper trends from MongoDB
+ */
+async function analyzePaperTrends() {
+  try {
+    // Fetch all published papers
+    const papers = await Paper.find({status: { $in: ['approved', 'published'] }})
+    
+    if (papers.length === 0) {
+      return {
+        yearWiseTrends: [],
+        domainCounts: {},
+        growthPercentages: {},
+        topEmergingDomains: [],
+        insights: [],
+        recommendations: []
+      };
+    }
+
+    // Group papers by year
+    const yearGroups = {};
+    const domainYearCounts = {}; // domain -> { year -> count }
+    const globalDomainCounts = {};
+
+    papers.forEach(paper => {
+      const year = paper.year || new Date().getFullYear();
+      const text = `${paper.title} ${paper.abstract || ''}`;
+      const domains = extractDomainsFromText(text);
+
+      // Track global domain counts
+      domains.forEach(domain => {
+        globalDomainCounts[domain] = (globalDomainCounts[domain] || 0) + 1;
+        if (!domainYearCounts[domain]) domainYearCounts[domain] = {};
+        domainYearCounts[domain][year] = (domainYearCounts[domain][year] || 0) + 1;
+      });
+
+      if (!yearGroups[year]) yearGroups[year] = [];
+      yearGroups[year].push({ domains });
+    });
+
+    // Build year-wise trends array for line chart
+    const sortedYears = Object.keys(yearGroups).map(Number).sort((a, b) => a - b);
+    const yearWiseTrends = sortedYears.map(year => {
+      const dataPoint = { year };
+      Object.keys(DOMAIN_KEYWORDS).forEach(domain => {
+        dataPoint[domain] = domainYearCounts[domain]?.[year] || 0;
+      });
+      return dataPoint;
+    });
+
+    // Calculate growth percentages (comparing first vs last year)
+    const growthPercentages = {};
+    if (sortedYears.length >= 2) {
+      const firstYear = sortedYears[0];
+      const lastYear = sortedYears[sortedYears.length - 1];
+
+      Object.keys(DOMAIN_KEYWORDS).forEach(domain => {
+        const firstCount = domainYearCounts[domain]?.[firstYear] || 0;
+        const lastCount = domainYearCounts[domain]?.[lastYear] || 0;
+        
+        if (firstCount > 0) {
+          growthPercentages[domain] = Math.round(((lastCount - firstCount) / firstCount) * 100);
+        } else if (lastCount > 0) {
+          growthPercentages[domain] = 100;
+        } else {
+          growthPercentages[domain] = 0;
+        }
+      });
+    }
+
+    // Top emerging domains (sorted by count)
+    const topEmergingDomains = Object.entries(globalDomainCounts)
+      .sort((a, b) => b[1] - a[1])
+      .map(([domain, count], index) => ({
+        rank: index + 1,
+        domain,
+        papers: count,
+        growth: growthPercentages[domain] || 0
+      }));
+
+    // Generate insights
+    const insights = generateInsights(globalDomainCounts, growthPercentages, topEmergingDomains);
+
+    // Generate recommendations
+    const recommendations = generateRecommendations(topEmergingDomains, growthPercentages);
+
+    return {
+      yearWiseTrends,
+      domainCounts: globalDomainCounts,
+      growthPercentages,
+      topEmergingDomains,
+      insights,
+      recommendations,
+      totalPapersAnalyzed: papers.length,
+      yearsSpanned: `${sortedYears[0]} - ${sortedYears[sortedYears.length - 1]}`
+    };
+  } catch (error) {
+    console.error('Error analyzing paper trends:', error);
+    throw error;
+  }
+}
+
+/**
+ * Generate AI insights from trend data
+ */
+function generateInsights(domainCounts, growthPercentages, topEmergingDomains) {
+  const insights = [];
+
+  if (topEmergingDomains.length > 0) {
+    const topDomain = topEmergingDomains[0];
+    insights.push({
+      type: 'most_active',
+      title: `${topDomain.domain} is the Most Active Research Area`,
+      description: `${topDomain.papers} papers published in this domain, dominating the research landscape.`,
+      value: topDomain.papers,
+      icon: '📊'
+    });
+  }
+
+  // Growth insights
+  Object.entries(growthPercentages).forEach(([domain, growth]) => {
+    if (growth > 50) {
+      insights.push({
+        type: 'rapid_growth',
+        title: `Rapid Growth in ${domain}`,
+        description: `${domain} research has grown by ${growth}% - indicating strong emerging interest.`,
+        value: `+${growth}%`,
+        icon: '📈'
+      });
+    }
+  });
+
+  // Emerging domain insight
+  const emergingDomains = topEmergingDomains.filter(d => d.growth > 30).slice(0, 2);
+  if (emergingDomains.length > 0) {
+    const domainList = emergingDomains.map(d => d.domain).join(' and ');
+    insights.push({
+      type: 'emerging',
+      title: `${domainList} Are Rapidly Emerging`,
+      description: 'These domains show the highest growth rates and should be on your radar.',
+      value: emergingDomains.length,
+      icon: '🚀'
+    });
+  }
+
+  return insights.slice(0, 5); // Limit to top 5 insights
+}
+
+/**
+ * Generate career recommendations
+ */
+function generateRecommendations(topEmergingDomains, growthPercentages) {
+  const recommendations = topEmergingDomains.slice(0, 3).map((domain, index) => ({
+    rank: index + 1,
+    domain: domain.domain,
+    reason: `${domain.domain} has shown ${growthPercentages[domain.domain]}% growth with ${domain.papers} research papers.`,
+    marketValue: domain.growth > 50 ? 'High' : domain.growth > 20 ? 'Growing' : 'Stable',
+    skillsToLearn: getSkillsForDomain(domain.domain)
+  }));
+
+  return recommendations;
+}
+
+/**
+ * Get recommended skills for a domain
+ */
+function getSkillsForDomain(domain) {
+  const skillMap = {
+    'AI/ML': ['Python', 'TensorFlow', 'PyTorch', 'Deep Learning', 'NLP'],
+    'Data Science': ['Python', 'R', 'SQL', 'Tableau', 'Statistical Analysis'],
+    'Cloud Computing': ['AWS', 'Docker', 'Kubernetes', 'DevOps', 'Cloud Architecture'],
+    'Cybersecurity': ['Penetration Testing', 'Cryptography', 'Network Security', 'Incident Response'],
+    'Blockchain': ['Solidity', 'Web3.js', 'Smart Contracts', 'Consensus Algorithms'],
+    'IoT': ['Embedded C', 'Arduino', 'MQTT', 'Sensor Integration', 'Edge Computing']
+  };
+
+  return skillMap[domain] || [];
+}
+
+/**
+ * GET /api/analytics/paper-trends
+ * Get research trend analysis from MongoDB papers
+ */
+router.get('/paper-trends', async (req, res) => {
+  try {
+    const forceRefresh = req.query.refresh === 'true';
+    const cacheName = 'paper_trends_analysis';
+    
+    // Check cache
+    if (!forceRefresh && isCacheValid(cacheName)) {
+      const cachedData = getCachedData(cacheName);
+      if (cachedData) {
+        return res.json({
+          success: true,
+          data: cachedData,
+          cached: true
+        });
+      }
+    }
+    
+    // Analyze paper trends
+    const result = await analyzePaperTrends();
+    
+    // Save to cache
+    saveTocache(cacheName, result);
+    
+    res.json({
+      success: true,
+      data: result,
+      cached: false
+    });
+  } catch (error) {
+    console.error('Paper trends analysis error:', error);
+    res.status(500).json({
+      success: false,
+      error: error.message
+    });
+  }
+});
 
 /**
  * GET /api/analytics/trending

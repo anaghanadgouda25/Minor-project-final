@@ -54,6 +54,40 @@ export default function Navbar() {
                             </Link>
                         ))}
 
+                        {/* Analytics Link & Dropdown */}
+                        <div className="relative group p-1">
+                            <Link
+                                href="/analytics"
+                                className="px-6 py-2.5 rounded-2xl text-[10px] font-black uppercase tracking-[0.15em] text-gray-500 dark:text-gray-400 flex items-center gap-2 group-hover:bg-gray-100 dark:group-hover:bg-gray-800 transition-all"
+                            >
+                                Analytics
+                                <svg className="w-3 h-3 transition-transform group-hover:rotate-180" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M19 9l-7 7-7-7" /></svg>
+                            </Link>
+                            <div className="absolute left-1/2 -translate-x-1/2 mt-4 w-72 rounded-[32px] shadow-2xl bg-white/90 dark:bg-gray-900/90 backdrop-blur-2xl border border-white/20 dark:border-gray-700/30 opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-500 z-50 overflow-hidden translate-y-4 group-hover:translate-y-0">
+                                <div className="p-4 grid gap-1">
+                                    {[
+                                        { href: '/analytics/trends', label: 'Research Trends', icon: '📈' },
+                                        { href: '/analytics/placement', label: 'Placement Prediction', icon: '💼' },
+                                        { href: '/analytics/salary', label: 'Salary Analysis', icon: '💰' },
+                                    ].map((item) => (
+                                        <Link
+                                            key={item.href}
+                                            href={item.href}
+                                            className="px-4 py-3 rounded-xl hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-colors group/item"
+                                        >
+                                            <div className="flex items-center gap-3">
+                                                <span className="text-lg">{item.icon}</span>
+                                                <div>
+                                                    <p className="text-[11px] font-black uppercase tracking-[0.1em] text-gray-900 dark:text-white">{item.label}</p>
+                                                    <p className="text-[9px] text-gray-500 dark:text-gray-400">Explore insights</p>
+                                                </div>
+                                            </div>
+                                        </Link>
+                                    ))}
+                                </div>
+                            </div>
+                        </div>
+
                         {/* Departments Link & Dropdown */}
                         <div className="relative group p-1">
                             <Link
@@ -131,6 +165,7 @@ export default function Navbar() {
                                 { href: '/faculty', label: 'Scholars' },
                                 { href: '/insights', label: 'Insights' },
                                 { href: '/events', label: 'Events' },
+                                { href: '/analytics', label: 'Analytics' },
                                 { href: '/departments', label: 'Departments' }
                             ].map((link) => (
                                 <Link
@@ -138,6 +173,25 @@ export default function Navbar() {
                                     href={link.href}
                                     onClick={() => setIsMobileMenuOpen(false)}
                                     className="px-6 py-4 rounded-2xl text-[10px] font-black uppercase tracking-widest text-gray-500 hover:bg-gray-50 dark:hover:bg-gray-800 transition-all"
+                                >
+                                    {link.label}
+                                </Link>
+                            ))}
+                        </div>
+                        <div className="grid gap-2 mb-4 px-2">
+                            <p className="px-6 py-2 text-[10px] font-bold uppercase tracking-widest text-gray-400">
+                                Analytics quick links
+                            </p>
+                            {[
+                                { href: '/analytics/trends', label: 'Research Trends' },
+                                { href: '/analytics/placement', label: 'Placement Prediction' },
+                                { href: '/analytics/salary', label: 'Salary Analysis' },
+                            ].map((link) => (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    onClick={() => setIsMobileMenuOpen(false)}
+                                    className="px-6 py-3 rounded-2xl text-[10px] font-black uppercase tracking-widest text-gray-500 hover:bg-blue-50 dark:hover:bg-blue-900/30 transition-all"
                                 >
                                     {link.label}
                                 </Link>

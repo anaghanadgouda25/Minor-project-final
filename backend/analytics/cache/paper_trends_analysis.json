@@ -1,0 +1,149 @@
+{
+  "yearWiseTrends": [
+    {
+      "year": 2022,
+      "AI/ML": 0,
+      "Data Science": 0,
+      "Cloud Computing": 0,
+      "Cybersecurity": 0,
+      "Blockchain": 0,
+      "IoT": 0
+    },
+    {
+      "year": 2023,
+      "AI/ML": 0,
+      "Data Science": 0,
+      "Cloud Computing": 0,
+      "Cybersecurity": 0,
+      "Blockchain": 0,
+      "IoT": 0
+    },
+    {
+      "year": 2024,
+      "AI/ML": 2,
+      "Data Science": 1,
+      "Cloud Computing": 0,
+      "Cybersecurity": 1,
+      "Blockchain": 0,
+      "IoT": 1
+    },
+    {
+      "year": 2025,
+      "AI/ML": 0,
+      "Data Science": 0,
+      "Cloud Computing": 0,
+      "Cybersecurity": 0,
+      "Blockchain": 0,
+      "IoT": 0
+    },
+    {
+      "year": 2026,
+      "AI/ML": 2,
+      "Data Science": 0,
+      "Cloud Computing": 0,
+      "Cybersecurity": 0,
+      "Blockchain": 0,
+      "IoT": 0
+    },
+    {
+      "year": 2027,
+      "AI/ML": 0,
+      "Data Science": 0,
+      "Cloud Computing": 0,
+      "Cybersecurity": 0,
+      "Blockchain": 0,
+      "IoT": 0
+    }
+  ],
+  "domainCounts": {
+    "AI/ML": 4,
+    "Cybersecurity": 1,
+    "Data Science": 1,
+    "IoT": 1
+  },
+  "growthPercentages": {
+    "AI/ML": 0,
+    "Data Science": 0,
+    "Cloud Computing": 0,
+    "Cybersecurity": 0,
+    "Blockchain": 0,
+    "IoT": 0
+  },
+  "topEmergingDomains": [
+    {
+      "rank": 1,
+      "domain": "AI/ML",
+      "papers": 4,
+      "growth": 0
+    },
+    {
+      "rank": 2,
+      "domain": "Cybersecurity",
+      "papers": 1,
+      "growth": 0
+    },
+    {
+      "rank": 3,
+      "domain": "Data Science",
+      "papers": 1,
+      "growth": 0
+    },
+    {
+      "rank": 4,
+      "domain": "IoT",
+      "papers": 1,
+      "growth": 0
+    }
+  ],
+  "insights": [
+    {
+      "type": "most_active",
+      "title": "AI/ML is the Most Active Research Area",
+      "description": "4 papers published in this domain, dominating the research landscape.",
+      "value": 4,
+      "icon": "📊"
+    }
+  ],
+  "recommendations": [
+    {
+      "rank": 1,
+      "domain": "AI/ML",
+      "reason": "AI/ML has shown 0% growth with 4 research papers.",
+      "marketValue": "Stable",
+      "skillsToLearn": [
+        "Python",
+        "TensorFlow",
+        "PyTorch",
+        "Deep Learning",
+        "NLP"
+      ]
+    },
+    {
+      "rank": 2,
+      "domain": "Cybersecurity",
+      "reason": "Cybersecurity has shown 0% growth with 1 research papers.",
+      "marketValue": "Stable",
+      "skillsToLearn": [
+        "Penetration Testing",
+        "Cryptography",
+        "Network Security",
+        "Incident Response"
+      ]
+    },
+    {
+      "rank": 3,
+      "domain": "Data Science",
+      "reason": "Data Science has shown 0% growth with 1 research papers.",
+      "marketValue": "Stable",
+      "skillsToLearn": [
+        "Python",
+        "R",
+        "SQL",
+        "Tableau",
+        "Statistical Analysis"
+      ]
+    }
+  ],
+  "totalPapersAnalyzed": 24,
+  "yearsSpanned": "2022 - 2027"
+}
