@@ -45,6 +45,7 @@ export default function Navbar() {
                             { href: '/insights', label: 'Insights' },
                             { href: '/events', label: 'Ecosystem Events' },
                             { href: '/achievements', label: 'Achievements' },
+                            { href: '/portfolio', label: 'Portfolio' },
                         ].map((link) => (
                             <Link
                                 key={link.href}
