@@ -8,6 +8,7 @@ const authRoutes = require('./routes/auth');
 const paperRoutes = require('./routes/papers');
 const adminRoutes = require('./routes/admin');
 const analyticsRoutes = require('./routes/analytics');
+const achievementRoutes = require('./routes/achievementRoutes');
 
 const app = express();
 
@@ -36,6 +37,7 @@ app.use('/api/notifications', require('./routes/notifications'));
 app.use('/api/departments', require('./routes/departments'));
 app.use('/api/events', require('./routes/events'));
 app.use('/api/analytics', analyticsRoutes);
+app.use('/api/achievements', achievementRoutes);
 
 // Health Check
 app.get('/api/health', (req, res) => {
