@@ -261,6 +261,19 @@ const TrendsPage: NextPage = () => {
             <h2 style={{ color: COLORS.light }} className="text-2xl font-bold mb-6">
               📈 Research Domain Growth Over Time
             </h2>
+            <div className="space-y-3">
+             {trendingData.yearWiseTrends.map((year) => (
+             <div
+               key={year.year}
+                className="flex justify-between bg-slate-700 p-3 rounded"
+               >
+                <span>{year.year}</span>
+               <span>AI/ML: {year["AI/ML"]}</span>
+               <span>Cybersecurity: {year.Cybersecurity}</span>
+               <span>Data Science: {year["Data Science"]}</span>
+              </div>
+              ))}
+              </div>
             
               <LineChart data={trendingData.yearWiseTrends} margin={{ top: 5, right: 30, left: 0, bottom: 5 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke={COLORS.tertiary} />
@@ -339,6 +352,37 @@ const TrendsPage: NextPage = () => {
             <h2 style={{ color: COLORS.light }} className="text-2xl font-bold mb-6">
               🚀 Top Emerging Research Domains
             </h2>
+            <div className="grid md:grid-cols-2 gap-4">
+           {trendingData.topEmergingDomains.map((domain) => (
+            <div
+           key={domain.rank}
+           className="bg-slate-700 p-5 rounded-xl border border-slate-600"
+           >
+            <div className="flex justify-between items-center mb-3">
+            <h3 className="text-xl font-bold text-white">
+          #{domain.rank} {domain.domain}
+           </h3>
+
+           <span className="text-green-400 font-semibold">
+           {domain.growth}% Growth
+            </span>
+          </div>
+
+            <p className="text-slate-300">
+           Research Papers: {domain.papers}
+          </p>
+
+          <div className="mt-3 w-full bg-slate-600 rounded-full h-3">
+         <div
+          className="bg-blue-500 h-3 rounded-full"
+          style={{
+            width: `${Math.min(domain.papers * 20, 100)}%`
+          }}
+        />
+      </div>
+    </div>
+  ))}
+</div>
             
               <BarChart
                 data={trendingData.topEmergingDomains}

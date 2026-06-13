@@ -13,6 +13,12 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 // Translation dictionaries
 const translations: Record<Language, Record<string, string>> = {
     en: {
+        'login.department': 'Department',
+        'login.department.optional': '(Optional)',
+        'login.department.placeholder': 'Select Department',
+        'login.noAccount': "Don't have an account?",
+        'login.createAccount': 'Create Account',
+        'login.forgotPassword': 'Forgot Password?',
         'nav.home': 'Home',
         'nav.papers': 'Browse Papers',
         'nav.events': 'Events',

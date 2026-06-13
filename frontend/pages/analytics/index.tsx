@@ -19,13 +19,7 @@ export default function AnalyticsHub() {
       icon: '💼',
       color: 'from-emerald-600 to-teal-600',
     },
-    {
-      title: 'Salary Analysis',
-      description: 'Examine salary trends and compensation patterns across departments.',
-      href: '/analytics/salary',
-      icon: '💰',
-      color: 'from-pink-600 to-orange-600',
-    },
+    
   ];
 
   const containerVariants = {

@@ -5,7 +5,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Head from 'next/head';
-import { PieChart, Pie, Cell, ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
+// Charts temporarily disabled while debugging Recharts issue
 
 export default function PlacementPredictionPage() {
   const [loading, setLoading] = useState(true);
@@ -114,7 +114,9 @@ export default function PlacementPredictionPage() {
     .slice(0, 8);
 
   const predictionColor = prediction?.prediction === 'Placed' ? '#10b981' : '#ef4444';
-  const confidencePercentage = (prediction?.confidence * 100).toFixed(1);
+  const confidencePercentage = prediction
+  ? (prediction.confidence * 100).toFixed(1)
+  : "0.0";
 
   return (
     <>
@@ -195,27 +197,15 @@ export default function PlacementPredictionPage() {
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 <div className="bg-slate-800 rounded-lg p-6 shadow-lg">
                   <h3 className="text-2xl font-bold text-white mb-6">Placement Distribution</h3>
-                  <ResponsiveContainer width="100%" height={300}>
-                    <PieChart>
-                      <Pie
-                        data={placementChartData}
-                        cx="50%"
-                        cy="50%"
-                        labelLine={false}
-                        label={({ name, value, percent }) =>
-                          `${name}: ${value} (${(percent * 100).toFixed(0)}%)`
-                        }
-                        outerRadius={80}
-                        fill="#8884d8"
-                        dataKey="value"
-                      >
-                        {placementChartData.map((entry, index) => (
-                          <Cell key={`cell-${index}`} fill={entry.color} />
-                        ))}
-                      </Pie>
-                      <Tooltip />
-                    </PieChart>
-                  </ResponsiveContainer>
+                  <div className="bg-slate-700 rounded-lg p-6 text-white text-center">
+                    <p className="text-lg font-semibold">Placement Distribution</p>
+                    <p className="mt-4 text-green-400">
+                      Placed: {stats.placed || 0}
+                    </p>
+                    <p className="text-red-400">
+                      Not Placed: {stats.not_placed || 0}
+                    </p>
+                  </div>
                 </div>
 
                 <div className="bg-slate-800 rounded-lg p-6 shadow-lg">
@@ -435,15 +425,15 @@ export default function PlacementPredictionPage() {
               <div className="bg-slate-800 rounded-lg p-6 shadow-lg">
                 <h3 className="text-2xl font-bold text-white mb-6">Key Factors Influencing Placement</h3>
                 
-                <ResponsiveContainer width="100%" height={300}>
-                  <BarChart data={importanceData} layout="vertical">
-                    <CartesianGrid strokeDasharray="3 3" stroke="#333" />
-                    <XAxis type="number" stroke="#999" />
-                    <YAxis dataKey="feature" type="category" stroke="#999" width={150} />
-                    <Tooltip contentStyle={{ backgroundColor: '#1e293b', border: 'none' }} />
-                    <Bar dataKey="importance" fill="#8b5cf6" />
-                  </BarChart>
-                </ResponsiveContainer>
+                <div className="bg-slate-700 rounded-lg p-6 text-white text-center">
+                  <p className="text-lg font-semibold">Placement Distribution</p>
+                  <p className="mt-4 text-green-400">
+                    Placed: {stats.placed || 0}
+                  </p>
+                  <p className="text-red-400">
+                    Not Placed: {stats.not_placed || 0}
+                  </p>
+                </div>
               </div>
 
               {/* Insights Cards */}
