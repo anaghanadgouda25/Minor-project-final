@@ -34,7 +34,7 @@ export default function CreateAchievementPage() {
     setLoading(true);
 
     try {
-      await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/achievements`, formData);
+      await axios.post(`${process.env.NEXT_PUBLIC_API_URL}/api/achievements`, formData);
       router.push('/achievements');
       router.refresh();
     } catch (err) {

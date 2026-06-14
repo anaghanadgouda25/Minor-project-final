@@ -10,6 +10,7 @@ const adminRoutes = require('./routes/admin');
 const analyticsRoutes = require('./routes/analytics');
 const achievementRoutes = require('./routes/achievementRoutes');
 const portfolioRoutes = require('./smart-portfolio/routes/portfolio');
+const recommendationRoutes = require("./routes/recommendationRoutes");
 
 const app = express();
 
@@ -40,6 +41,7 @@ app.use('/api/events', require('./routes/events'));
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/achievements', achievementRoutes);
 app.use('/api/portfolio', portfolioRoutes);
+app.use("/api/recommendation", recommendationRoutes);
 
 
 // Health Check
