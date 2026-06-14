@@ -16,6 +16,19 @@ export default function AchievementDetailPage() {
   const [rejecting, setRejecting] = useState(false);
   const [rejectionReason, setRejectionReason] = useState('');
   const [showRejectForm, setShowRejectForm] = useState(false);
+  const [editing, setEditing] = useState(false);
+
+
+  const [formData, setFormData] = useState({
+  studentName: '',
+  usn: '',
+  department: '',
+  achievementTitle: '',
+  category: '',
+  description: '',
+  achievementDate: '',
+  certificateLink: '',
+  });
 
   useEffect(() => {
     fetchAchievement();
@@ -24,13 +37,28 @@ export default function AchievementDetailPage() {
   const fetchAchievement = async () => {
   if (!id) return;
 
-  try {
-      setLoading(true);
-      const response = await axios.get(
-        `${process.env.NEXT_PUBLIC_API_URL}/api/achievements/${id}`
-      );
-      setAchievement(response.data.data);
-    } catch (err) {
+     try {
+          setLoading(true);
+          const response = await axios.get(
+            `${process.env.NEXT_PUBLIC_API_URL}/api/achievements/${id}`
+          );
+
+          setAchievement(response.data.data);
+
+          setFormData({
+            studentName: response.data.data.studentName || '',
+            usn: response.data.data.usn || '',
+            department: response.data.data.department || '',
+            achievementTitle: response.data.data.achievementTitle || '',
+            category: response.data.data.category || '',
+            description: response.data.data.description || '',
+            achievementDate: response.data.data.achievementDate
+              ? response.data.data.achievementDate.split('T')[0]
+              : '',
+            certificateLink: response.data.data.certificateLink || '',
+          });
+
+        } catch (err) {
       setError('Error fetching achievement details');
     } finally {
       setLoading(false);
@@ -74,6 +102,20 @@ export default function AchievementDetailPage() {
       setRejecting(false);
     }
   };
+   
+  const handleUpdate = async () => {
+  try {
+    await axios.put(
+      `${process.env.NEXT_PUBLIC_API_URL}/api/achievements/${id}`,
+      formData
+    );
+
+    setEditing(false);
+    fetchAchievement();
+  } catch (err) {
+    setError('Error updating achievement');
+  }
+    };
 
   if (loading) {
     return (
@@ -157,6 +199,44 @@ export default function AchievementDetailPage() {
 
           <hr className="my-6" />
 
+                  {editing && (
+          <div className="space-y-4 mb-6 p-4 border rounded-lg bg-gray-50">
+            <input
+              type="text"
+              value={formData.achievementTitle}
+              onChange={(e) =>
+                setFormData({ ...formData, achievementTitle: e.target.value })
+              }
+              placeholder="Achievement Title"
+              className="w-full px-4 py-2 border rounded-lg"
+            />
+
+            <textarea
+              value={formData.description}
+              onChange={(e) =>
+                setFormData({ ...formData, description: e.target.value })
+              }
+              rows={4}
+              placeholder="Description"
+              className="w-full px-4 py-2 border rounded-lg"
+            />
+
+            <button
+              onClick={handleUpdate}
+              className="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg"
+            >
+              Save Changes
+            </button>
+
+            <button
+              onClick={() => setEditing(false)}
+              className="ml-2 bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded-lg"
+            >
+              Cancel
+            </button>
+          </div>
+          )}
+
           {/* Description */}
           <div className="mb-6">
             <p className="text-sm text-gray-600 mb-2">Description</p>
@@ -190,12 +270,12 @@ export default function AchievementDetailPage() {
 
           {/* Action Buttons */}
           <div className="flex gap-4 flex-wrap">
-            <Link
-              href={`/achievements/${achievement._id}/edit`}
-              className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition"
-            >
-              Edit
-            </Link>
+              <button
+                onClick={() => setEditing(true)}
+                className="bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition"
+              >
+                Edit
+              </button>
 
             {achievement.status === 'pending' && (
               <>

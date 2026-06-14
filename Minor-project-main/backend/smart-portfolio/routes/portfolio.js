@@ -23,14 +23,14 @@ router.get("/generate/:studentId", async (req, res) => {
   try {
     const format = req.query.format || "pdf";
 
-    // 1. Validate studentId
+    // 1. Validateusn
     if (!req.params.studentId || req.params.studentId.length < 1) {
       return res.status(400).json({ error: "Invalid Student ID provided." });
     }
 
     // 2. Fetch data
     let raw = await Achievement.find({
-      studentId: req.params.studentId,
+     usn: req.params.studentId,
       status: "approved"
     });
 
@@ -71,12 +71,12 @@ router.get("/generate/:studentId", async (req, res) => {
     // ========================
     if (format === "docx") {
       await generateDocx({
-        name: "Student Name",
+        name: raw[0].studentName,
         ...formatted
       });
 
       await new Portfolio({
-        studentId: req.params.studentId,
+       usn: req.params.studentId,
         fileName: "portfolio.docx"
       }).save();
 
@@ -100,14 +100,14 @@ router.get("/generate/:studentId", async (req, res) => {
     const template = fs.readFileSync(templatePath, "utf-8");
 
     const html = renderTemplate(template, {
-      name: "Student Name",
+      name: raw[0].studentName,
       ...formatted
     });
 
     await generatePDF(html);
 
     await new Portfolio({
-      studentId: req.params.studentId,
+     usn: req.params.studentId,
       fileName: "portfolio.pdf"
     }).save();
 
@@ -126,7 +126,7 @@ router.get("/generate/:studentId", async (req, res) => {
 router.get("/history/:studentId", async (req, res) => {
   try {
     const data = await Portfolio.find({
-      studentId: req.params.studentId
+     usn: req.params.studentId
     });
 
     res.json(data);
@@ -142,7 +142,7 @@ router.get("/history/:studentId", async (req, res) => {
 router.get("/:studentId", async (req, res) => {
   try {
     const data = await Achievement.find({
-      studentId: req.params.studentId,
+     usn: req.params.studentId,
       status: "approved"
     });
 

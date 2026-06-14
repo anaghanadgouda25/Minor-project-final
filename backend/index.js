@@ -9,6 +9,7 @@ const paperRoutes = require('./routes/papers');
 const adminRoutes = require('./routes/admin');
 const analyticsRoutes = require('./routes/analytics');
 const achievementRoutes = require('./routes/achievementRoutes');
+const portfolioRoutes = require('./smart-portfolio/routes/portfolio');
 
 const app = express();
 
@@ -38,6 +39,8 @@ app.use('/api/departments', require('./routes/departments'));
 app.use('/api/events', require('./routes/events'));
 app.use('/api/analytics', analyticsRoutes);
 app.use('/api/achievements', achievementRoutes);
+app.use('/api/portfolio', portfolioRoutes);
+
 
 // Health Check
 app.get('/api/health', (req, res) => {

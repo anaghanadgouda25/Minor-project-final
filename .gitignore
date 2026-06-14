@@ -1,0 +1,13 @@
+node_modules/
+.next/
+.env
+
+frontend/node_modules/
+backend/node_modules/
+backend/portfolio.pdf
+
+frontend/.next/
+backend/.next/
+
+dist/
+build/

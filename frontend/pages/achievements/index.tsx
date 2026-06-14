@@ -183,7 +183,7 @@ export default function AchievementsPage() {
                     View
                   </Link>
                   <Link
-                    href={`/achievements/${achievement._id}/edit`}
+                    href={`/achievements/${achievement._id}`}
                     className="bg-gray-600 hover:bg-gray-700 text-white font-bold py-2 px-4 rounded transition"
                   >
                     Edit

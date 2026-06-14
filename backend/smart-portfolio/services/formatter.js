@@ -96,15 +96,14 @@ function enrichEvent(item) {
 }
 
 function formatData(data) {
-  const cleanedData = cleanData(data);
-
   return {
-    publications: cleanedData
-      .filter(d => d.type === "paper")
-      .map(p => enrichPublication(p)),
-    events: cleanedData
-      .filter(d => d.type === "event")
-      .map(e => enrichEvent(e))
+    publications: data.map(item => ({
+      title: item.achievementTitle,
+      description: item.description,
+      year: new Date(item.achievementDate).getFullYear()
+    })),
+
+    events: []
   };
 }
 

@@ -30,12 +30,7 @@ export default function PortfolioPage() {
         );
         };
 
-        window.open(
-            `http://localhost:5000/api/portfolio/generate/${usn}?format=docx`,
-            "_blank"
-        );
-        };
-
+        
   return (
     <div className="min-h-screen bg-[#050B1F] text-white">
       <div className="max-w-6xl mx-auto px-6 py-16">
@@ -78,6 +73,59 @@ export default function PortfolioPage() {
               placeholder="Enter student USN"
               className="w-full p-4 rounded-xl bg-[#0C1430] border border-blue-900 text-white focus:outline-none focus:ring-2 focus:ring-blue-500"
             />
+
+            <div className="mt-6">
+              <label className="block text-sm text-gray-400 mb-3">
+                Portfolio Template
+              </label>
+
+              <div className="grid md:grid-cols-3 gap-4">
+                <button
+                  type="button"
+                  onClick={() => setTemplate("professional")}
+                  className={`p-4 rounded-xl border transition ${
+                    template === "professional"
+                      ? "border-blue-500 bg-blue-500/20"
+                      : "border-white/10 bg-white/5"
+                  }`}
+                >
+                  <h3 className="font-semibold">Professional</h3>
+                  <p className="text-xs text-gray-400 mt-2">
+                    Corporate Resume Style
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setTemplate("academic")}
+                  className={`p-4 rounded-xl border transition ${
+                    template === "academic"
+                      ? "border-blue-500 bg-blue-500/20"
+                      : "border-white/10 bg-white/5"
+                  }`}
+                >
+                  <h3 className="font-semibold">Academic</h3>
+                  <p className="text-xs text-gray-400 mt-2">
+                    Research Portfolio Style
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setTemplate("minimal")}
+                  className={`p-4 rounded-xl border transition ${
+                    template === "minimal"
+                      ? "border-blue-500 bg-blue-500/20"
+                      : "border-white/10 bg-white/5"
+                  }`}
+                >
+                  <h3 className="font-semibold">Minimal</h3>
+                  <p className="text-xs text-gray-400 mt-2">
+                    Clean One-Page Layout
+                  </p>
+                </button>
+              </div>
+            </div>
 
             <div className="grid md:grid-cols-2 gap-4 mt-8">
 

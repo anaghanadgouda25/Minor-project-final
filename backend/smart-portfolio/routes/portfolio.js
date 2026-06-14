@@ -1,7 +1,7 @@
 const express = require("express");
 const router = express.Router();
 
-const Achievement = require("../models/Achievement");
+const Achievement = require("../../models/Achievement");
 const Portfolio = require("../models/Portfolio");
 
 console.log("Portfolio routes loaded");
@@ -30,7 +30,7 @@ router.get("/generate/:studentId", async (req, res) => {
 
     // 2. Fetch data
     let raw = await Achievement.find({
-      studentId: req.params.studentId,
+      usn: req.params.studentId,
       status: "approved"
     });
 
@@ -71,7 +71,7 @@ router.get("/generate/:studentId", async (req, res) => {
     // ========================
     if (format === "docx") {
       await generateDocx({
-        name: "Student Name",
+        name: raw[0].studentName,
         ...formatted
       });
 
@@ -99,11 +99,18 @@ router.get("/generate/:studentId", async (req, res) => {
 
     const template = fs.readFileSync(templatePath, "utf-8");
 
-    const html = renderTemplate(template, {
-      name: "Student Name",
-      ...formatted
-    });
+    console.log("Student Name =", raw[0].studentName);
 
+      console.log("Student Name =", raw[0].studentName);
+
+        console.log("Student Name =", raw[0].studentName);
+
+        console.log("Student Name =", raw[0].studentName);
+
+          const html = renderTemplate(template, {
+            name: raw[0].studentName,
+            ...formatted
+          });
     await generatePDF(html);
 
     await new Portfolio({
@@ -142,8 +149,7 @@ router.get("/history/:studentId", async (req, res) => {
 router.get("/:studentId", async (req, res) => {
   try {
     const data = await Achievement.find({
-      studentId: req.params.studentId,
-      status: "approved"
+      usn: req.params.studentId
     });
 
     res.json(data);
