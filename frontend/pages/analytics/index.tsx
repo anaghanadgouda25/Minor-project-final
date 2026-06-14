@@ -80,6 +80,28 @@ export default function AnalyticsHub() {
       icon: '💼',
       color: 'from-emerald-600 to-teal-600',
     },
+
+    {
+      title: 'Career Recommendation Engine',
+      description: 'Analyze skills, discover internships, identify skill gaps, and measure placement readiness.',
+      href: '/recommendation',
+      icon: '🎯',
+      color: 'from-blue-600 to-purple-600',
+    },
+    {
+      title: 'Achievements Hub',
+      description: 'Track student achievements, awards, certifications, and academic accomplishments.',
+      href: '/achievements',
+      icon: '🏆',
+      color: 'from-amber-600 to-orange-600',
+    },
+    {
+      title: 'Portfolio Generator',
+      description: 'Generate Ready to use portfolios using templates.',
+      href: '/portfolio',
+      icon: '📁',
+      color: 'from-violet-600 to-fuchsia-600',
+},
   ];
 
   const kpiCards = [
@@ -208,7 +230,7 @@ export default function AnalyticsHub() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, margin: '-120px' }}
-              className="grid grid-cols-1 gap-6 lg:grid-cols-2"
+              className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3"
             >
               {analyticsCards.map((card, idx) => {
                 const ModuleIcon = moduleIcons[idx] || TrendIcon;

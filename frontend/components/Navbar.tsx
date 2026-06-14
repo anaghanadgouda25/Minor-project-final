@@ -22,7 +22,7 @@ export default function Navbar() {
 
     return (
         <div className="fixed top-6 left-1/2 -translate-x-1/2 w-[calc(100%-3rem)] max-w-7xl z-[100]">
-            <nav className="bg-white/70 dark:bg-gray-900/70 backdrop-blur-2xl border border-white/20 dark:border-gray-700/30 rounded-[32px] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] transition-all duration-500 overflow-hidden">
+            <nav className="bg-white/70 dark:bg-gray-900/70 backdrop-blur-2xl border border-white/20 dark:border-gray-700/30 rounded-[32px] shadow-[0_32px_64px_-16px_rgba(0,0,0,0.1)] transition-all duration-500">
                 <div className="px-8 flex justify-between items-center h-20">
                     {/* Logo */}
                     <Link href="/" className="flex items-center gap-3 group">
@@ -44,8 +44,8 @@ export default function Navbar() {
                             { href: '/faculty', label: 'Scholars' },
                             { href: '/insights', label: 'Insights' },
                             { href: '/events', label: 'Ecosystem Events' },
-                            { href: '/achievements', label: 'Achievements' },
-                            { href: '/portfolio', label: 'Portfolio' },
+                            
+                            
                         ].map((link) => (
                             <Link
                                 key={link.href}
@@ -70,7 +70,9 @@ export default function Navbar() {
                                     {[
                                         { href: '/analytics/trends', label: 'Research Trends', icon: '📈' },
                                         { href: '/analytics/placement', label: 'Placement Prediction', icon: '💼' },
-                                        { href: '/analytics/salary', label: 'Salary Analysis', icon: '💰' },
+                                        { href: '/recommendation', label: 'Career Recommendation', icon: '🎯' },
+                                        { href: '/achievements', label: 'Achievements', icon: '🏆' },
+                                        { href: '/portfolio', label: 'Portfolio', icon: '📁' }
                                     ].map((item) => (
                                         <Link
                                             key={item.href}
